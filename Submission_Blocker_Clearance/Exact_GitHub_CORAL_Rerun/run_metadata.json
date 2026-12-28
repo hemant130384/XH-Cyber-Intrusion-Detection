@@ -1,0 +1,20 @@
+{
+  "seed": 2031,
+  "sample_fraction_per_100k_chunk": 0.005,
+  "chunk_size": 100000,
+  "cic_rows": 14155,
+  "cic_chunks": 31,
+  "unsw_rows": 12700,
+  "unsw_chunks": 29,
+  "unsw_label_counts": {"0": 11072, "1": 1628},
+  "source_train_rows": 11324,
+  "source_validation_rows": 2831,
+  "features": ["dur", "dsport", "Spkts", "Dpkts", "sbytes", "dbytes"],
+  "unsw_schema_columns": 49,
+  "thresholds": {"RandomForest": 0.279589, "ExtraTrees": 0.628181},
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.8.0",
+  "execution": "Exact GitHub script executed in a fresh subprocess; exit code 0."
+}
