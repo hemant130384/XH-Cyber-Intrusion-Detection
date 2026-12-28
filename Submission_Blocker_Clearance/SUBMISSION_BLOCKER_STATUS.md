@@ -28,3 +28,14 @@ Audit date: 28 December 2026
 
 ## Submission decision
 **Not yet certified submission-ready.** This audit improves saved-result integrity checks and documents remaining limitations. It does not substitute for missing dataset inputs, original scripts, complete clean-room execution, or journal-specific checks.
+
+
+## Complete dataset-input availability and identity check — 28 December 2026
+All five required raw dataset inputs have now been supplied in the working session and their SHA-256 hashes and byte sizes recomputed. The values match the earlier provenance record exactly:
+- `MachineLearningCSV.zip`: 235,102,953 bytes; SHA-256 `c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928`. The archive contains eight CSV members.
+- `UNSW-NB15_1.csv`: 168,979,718 bytes; SHA-256 `7d851bbeabd27894ce39c8e78835c73341fc946652fb7743b9eff193b55eb511`.
+- `UNSW-NB15_2.csv`: 165,221,021 bytes; SHA-256 `6130ad02873cc6069ae695cf2844f2e8c2e9a9a1b7532dd82ab8f202757cacf8`.
+- `UNSW-NB15_3.csv`: 154,588,103 bytes; SHA-256 `ae990a96c3dfcd425ce2801aadb1727a34d5e0ae6d8215dbcdae60dedfaef640`.
+- `UNSW-NB15_4.csv`: 97,588,754 bytes; SHA-256 `cdf563692d51d405541dd659ddcdad9fa01f001f05fe9fc4b67f00ca12fbc96a`.
+
+A first-data-row structural check found 49 comma-separated fields in each UNSW CSV, consistent with the corrected 49-field schema. The authentic CIC archive is now available, so dataset absence is no longer a blocker. The remaining execution task is to run the corrected reconstruction pipeline end-to-end in the recorded compatible environment, save outputs, and independently verify them. The previously supplied CORAL report remains an independent one-seed reconstruction, not proof of exact reproduction of the original experiment.
