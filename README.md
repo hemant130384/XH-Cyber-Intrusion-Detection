@@ -8,47 +8,54 @@ Research companion repository for **“An Intelligent Machine Learning-Based Fra
 
 Department of Computer Applications, Post Graduate Government College, Sector-46, Chandigarh, India.
 
-## Contents
-- `Manuscript/` — corrected Word and PDF manuscript.
-- `Source_Code/` — experiment scripts. The common-11-class script is explicitly named as a separate reconstruction.
-- `Experimental_Results/` — original recovered five-seed per-run metrics and arithmetic-verified summary.
-- `Audit_Reports/` — original validation report and independent audit/reconstruction reports.
-- `Capture_Day/`, `Transfer_CORAL/`, `SHAP_Calibration_Rerun/` — supporting experiment packages.
-- `Reproducibility/` — experiment distinctions and verification limitations.
-- `Figures/` — framework architecture image.
+## Repository contents
+
+The paths below describe files actually present in this repository; they are not placeholders for folders held only in a separate working archive.
+
+- XH Cyber-threat.docx and XH Cyber-threat.pdf — manuscript files currently stored in the repository.
+- reproduce_capture_day.py and reproduce_common11_class_reconstruction.py — supporting experiment scripts.
+- reproduce_transfer_coral.py — transfer/CORAL reconstruction script.
+- original_five_seed_per_seed_metrics.csv and original_five_seed_summary.csv — recovered original five-seed metrics and summary.
+- Capture_Day_Independent_Diagnostic_Package.zip, Common_11_Class_Reconstruction_Package.zip and Transfer_CORAL_Reconstruction_Package.zip — supporting experiment packages.
+- Submission_Blocker_Clearance/ — audit reports, environment notes, verification material, scripts and reconstruction outputs.
+- Figure_1_XH_Cyber_Architecture.png — framework architecture figure.
+- CITATION.cff, LICENSE, LICENSE_NOTE.txt, DATASET_PROVENANCE_AND_ENVIRONMENT.md, EXPERIMENT_STATUS.md, SHA256SUMS.txt, REPRODUCIBILITY_RELEASE_ADDENDUM.md and this README — citation, licensing, provenance, status and reproducibility documentation.
+
+The complete 94-file reproducibility release archive is maintained separately from this GitHub repository. It has **not** been uploaded here in full. The repository listing above is therefore not a claim that every file in that archive is present on GitHub.
 
 ## Important: two different five-seed analyses
-1. **Original recovered five-seed validation report** — primary five-seed results in the corrected manuscript. Classes with fewer than 10 sampled records were excluded separately within each seed, so class coverage varied between runs. Aggregate means and sample SD values were arithmetically checked against the five per-seed values. See `Experimental_Results/` and `Audit_Reports/`.
-2. **Separate common-11-class reconstruction** — an independent sensitivity reconstruction using a common intersection of 11 labels and explicit deterministic split/model random states. It is not a bit-for-bit reproduction of the original report and is not interchangeable with the primary results. See `Reproducibility/Common_11_Class_Reconstruction_Package.zip`.
+
+1. **Recovered original variable-class five-seed validation report** — the primary five-seed results reported in the manuscript. Classes with fewer than 10 sampled records were excluded separately within each seed, so class coverage varied between runs. Aggregate means and sample standard deviations were arithmetically checked against the five per-seed values. This is a recovered results report, not a fresh model-training rerun.
+2. **Separate common-11-class reconstruction** — an independent reconstruction using the common intersection of 11 labels and deterministic split/model random states. It is not a bit-for-bit reproduction of the original report and is not interchangeable with the primary results.
 
 Do not combine these result sets or describe the common-11-class reconstruction as the original five-seed experiment.
 
 ## Reproducibility status
-Some experiments are independent reconstructions because original executable configurations were unavailable. A clean-environment, end-to-end rerun of every experiment has **not** been certified. This package does not claim bit-for-bit reproducibility or deployment readiness.
+
+The repository includes saved-result checks and independent reconstruction materials. Some historical experiment configurations were unavailable and therefore the corresponding work is explicitly labelled as an independent reconstruction or diagnostic. A clean-environment, end-to-end rerun of every experiment has **not** been certified. This repository does not claim bit-for-bit reproduction of every historical result or deployment readiness.
+
+Start with:
+1. Submission_Blocker_Clearance/SUBMISSION_BLOCKER_STATUS.md
+2. Submission_Blocker_Clearance/RESULTS_RECONCILIATION.md
+3. Submission_Blocker_Clearance/SAVED_RESULTS_AUDIT.txt
+
+The saved-results verifier checks existing outputs; it does not retrain models. Consult each experiment's own instructions and status notes before attempting a rerun.
 
 ## Datasets
-Raw benchmark datasets are not bundled. Obtain them from their official providers and follow provider terms:
+
+Raw benchmark datasets are not redistributed in this repository. Obtain them from their providers and follow the providers' citation and use terms:
+
 - CIC-IDS2017: https://www.unb.ca/cic/datasets/ids-2017.html
 - UNSW-NB15: https://research.unsw.edu.au/projects/unsw-nb15-dataset
 
-See `Dataset_Provenance/DATASET_PROVENANCE_AND_ENVIRONMENT.md`. Dataset files are not redistributed here.
+Dataset checksums and environment notes are documented in DATASET_PROVENANCE_AND_ENVIRONMENT.md and the relevant audit materials. A matching checksum establishes file identity, not permission to redistribute. No blanket open licence is asserted for third-party datasets.
 
 ## Citation and licence
-See `CITATION.cff` for citation metadata and `LICENSE` for the MIT License covering original project code and documentation owned by the named authors. Third-party datasets and materials subject to separate notices or terms are not relicensed and remain subject to their providers’ conditions. No DOI or published GitHub URL is claimed by this archive.
 
+See CITATION.cff for citation metadata and LICENSE for the MIT License covering original project code and documentation owned by the named authors. Third-party datasets and materials subject to separate notices or terms are not relicensed and remain subject to their providers' conditions.
 
-## Submission blocker clearance (28 December 2026)
-
-The `Submission_Blocker_Clearance/` directory contains the reference audit, five-seed result reconciliation, saved-results integrity report, environment notes, corrected independent reconstruction script and saved-results verifier.
-
-Start with:
-1. `Submission_Blocker_Clearance/SUBMISSION_BLOCKER_STATUS.md`
-2. `Submission_Blocker_Clearance/RESULTS_RECONCILIATION.md`
-3. `Submission_Blocker_Clearance/SAVED_RESULTS_AUDIT.txt`
-
-The saved-results verifier checks existing outputs; it does not retrain models. The independent reconstruction script requires the authentic CIC-IDS2017 `MachineLearningCSV.zip` archive and must be executed in the recorded environment for a fresh run. The repository does not claim clean-room, end-to-end reproduction or journal submission readiness.
-
+The Zenodo record associated with the earlier archived release is versioned separately. This README does not claim that the current GitHub contents are identical to that Zenodo deposit or that this repository contains the complete 94-file companion archive.
 
 ## Reproducibility release addendum
 
-See [`REPRODUCIBILITY_RELEASE_ADDENDUM.md`](REPRODUCIBILITY_RELEASE_ADDENDUM.md) for the scope of fresh reruns, dataset checksum policy, execution environment, commands, and explicit remaining historical-reproduction limitations. Fresh CIC reconstruction metrics and metadata are in `Submission_Blocker_Clearance/Primary_CIC_Reconstruction/`.
+See REPRODUCIBILITY_RELEASE_ADDENDUM.md for the scope of fresh reruns, dataset checksum policy, execution environment, commands, and explicit remaining historical-reproduction limitations. The full 94-file reproducibility release archive is a separate companion deliverable, not a complete directory mirrored in this repository.
