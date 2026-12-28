@@ -1,0 +1,35 @@
+{
+  "archive": "MachineLearningCSV.zip",
+  "archive_bytes": 235102953,
+  "archive_sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+  "seeds": [2026, 2027, 2028, 2029, 2030],
+  "csv_members": [
+    "MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv",
+    "MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv",
+    "MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+    "MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+    "MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv",
+    "MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv",
+    "MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+    "MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv"
+  ],
+  "chunk_size": 250000,
+  "sample_fraction": 0.015,
+  "sampling_random_state": "seed + 1009 * zero-based global chunk index (continuous across CSV members)",
+  "chunks": 15,
+  "common_eligible_labels": [
+    "BENIGN", "Bot", "DDoS", "DoS GoldenEye", "DoS Hulk",
+    "DoS Slowhttptest", "DoS slowloris", "FTP-Patator", "PortScan",
+    "SSH-Patator", "Web Attack � Brute Force"
+  ],
+  "split": "stratified random flow-level 60/20/20; first train_test_split test_size=.4 random_state=seed; second test_size=.5 random_state=seed+1",
+  "models": "RandomForestClassifier and ExtraTreesClassifier, n_estimators=55, random_state=seed, n_jobs=1",
+  "voting": "soft voting; normalized validation macro-F1 weights; test labels not used for weighting",
+  "predictors": "numeric only; exclude Label, Flow ID, Source IP, Destination IP, Timestamp; remove all-missing and constant; infinities to missing",
+  "imputation": "median fitted on training partition only",
+  "python": "3.13.5",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.8.0",
+  "numpy": "2.3.5",
+  "limitation": "The exact original split/model RNG settings and executable original script were not recovered. This is a transparent independent reconstruction using explicit split/model seeds, not bit-for-bit reproduction of the original reported runs."
+}
