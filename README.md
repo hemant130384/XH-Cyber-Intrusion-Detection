@@ -47,3 +47,8 @@ Start with:
 3. `Submission_Blocker_Clearance/SAVED_RESULTS_AUDIT.txt`
 
 The saved-results verifier checks existing outputs; it does not retrain models. The independent reconstruction script requires the authentic CIC-IDS2017 `MachineLearningCSV.zip` archive and must be executed in the recorded environment for a fresh run. The repository does not claim clean-room, end-to-end reproduction or journal submission readiness.
+
+
+## Reproducibility release addendum
+
+See [`REPRODUCIBILITY_RELEASE_ADDENDUM.md`](REPRODUCIBILITY_RELEASE_ADDENDUM.md) for the scope of fresh reruns, dataset checksum policy, execution environment, commands, and explicit remaining historical-reproduction limitations. Fresh CIC reconstruction metrics and metadata are in `Submission_Blocker_Clearance/Primary_CIC_Reconstruction/`.
