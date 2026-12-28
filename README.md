@@ -35,3 +35,15 @@ See `Dataset_Provenance/DATASET_PROVENANCE_AND_ENVIRONMENT.md`. Dataset files ar
 
 ## Citation and licence
 See `CITATION.cff` for citation metadata and `LICENSE` for the MIT License covering original project code and documentation owned by the named authors. Third-party datasets and materials subject to separate notices or terms are not relicensed and remain subject to their providers’ conditions. No DOI or published GitHub URL is claimed by this archive.
+
+
+## Submission blocker clearance (28 December 2026)
+
+The `Submission_Blocker_Clearance/` directory contains the reference audit, five-seed result reconciliation, saved-results integrity report, environment notes, corrected independent reconstruction script and saved-results verifier.
+
+Start with:
+1. `Submission_Blocker_Clearance/SUBMISSION_BLOCKER_STATUS.md`
+2. `Submission_Blocker_Clearance/RESULTS_RECONCILIATION.md`
+3. `Submission_Blocker_Clearance/SAVED_RESULTS_AUDIT.txt`
+
+The saved-results verifier checks existing outputs; it does not retrain models. The independent reconstruction script requires the authentic CIC-IDS2017 `MachineLearningCSV.zip` archive and must be executed in the recorded environment for a fresh run. The repository does not claim clean-room, end-to-end reproduction or journal submission readiness.
