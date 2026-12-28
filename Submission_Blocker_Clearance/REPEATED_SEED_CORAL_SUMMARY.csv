@@ -1,0 +1,13 @@
+model,treatment,metric,mean_percent,sample_sd_percentage_points,min_percent,max_percent,n_seeds
+RandomForest,SourceOnly,balanced_accuracy,60.5250,13.2787,50.3661,83.7883,5
+RandomForest,CORAL,balanced_accuracy,51.0006,2.4110,46.9382,52.7062,5
+RandomForest,SourceOnly,macro_f1,59.5505,10.7103,47.5014,76.7836,5
+RandomForest,CORAL,macro_f1,50.6647,2.8681,46.0124,52.7611,5
+RandomForest,SourceOnly,attack_recall,23.8303,31.1944,0.9305,78.6727,5
+RandomForest,CORAL,attack_recall,14.8451,7.3775,2.5434,22.4227,5
+ExtraTrees,SourceOnly,balanced_accuracy,50.0333,0.0678,49.9924,50.1521,5
+ExtraTrees,CORAL,balanced_accuracy,49.6349,1.5614,48.2680,52.0917,5
+ExtraTrees,SourceOnly,macro_f1,46.7450,0.2106,46.5736,47.0721,5
+ExtraTrees,CORAL,macro_f1,47.5725,2.6432,46.0446,52.2267,5
+ExtraTrees,SourceOnly,attack_recall,0.1025,0.1338,0.0000,0.3222,5
+ExtraTrees,CORAL,attack_recall,2.7391,5.1490,0.1843,11.9461,5
