@@ -1,11 +1,15 @@
-# Bibliographic and citation cross-check — XH-Cyber reference-corrected v3
+# Bibliographic and citation cross-check — reference-corrected manuscript lineage
 
 Audit date: 28 December 2026
 
 ## In-text citation integrity
-The reference-corrected v3 DOCX contains references [1]–[10]. A programmatic check of the manuscript body found every reference number [1]–[10] cited at least once, no in-text numeric reference without a matching bibliography entry, and no uncited bibliography entry. This is an internal numbering check, not a plagiarism or literature-completeness review.
+
+The reference-corrected manuscript version inspected during the original audit contained references [1]–[10]. The programmatic check found every reference number [1]–[10] cited at least once, no in-text numeric reference without a matching bibliography entry, and no uncited bibliography entry. This was an internal numbering check, not a plagiarism or literature-completeness review.
+
+The manuscript subsequently progressed through later revisions, with V8 the current corrected working master as of this audit. The original numbering audit should not be misrepresented as a fresh independent bibliographic re-audit of every character in V8. The V8 revision addressed table placement and did not intentionally change the bibliography or citation text.
 
 ## Bibliographic identity checks
+
 | Ref. | Record checked | Outcome |
 |---|---|---|
 | [1] | NIST AI RMF 1.0, DOI 10.6028/NIST.AI.100-1 | Government PDF confirms title, report number and January 2023 date. |
@@ -20,12 +24,15 @@ The reference-corrected v3 DOCX contains references [1]–[10]. A programmatic c
 | [10] | Niculescu-Mizil & Caruana, DOI 10.1145/1102351.1102430 | ICML 2005 proceedings PDF confirms title, authors and pages 625–632. |
 
 ## Editorial notes
+
 - Reference [2] is conventionally cited as 2021 for volume 32, issue 1, although Wiley records first online publication in October 2020.
 - Reference [7] is a conference proceedings paper and the official NeurIPS proceedings entry does not require a DOI.
 - Reference [6] is cited by the CIC-IDS2017 provider as the dataset paper. The dataset landing page checked during this audit does not state a clear standard open-source licence grant; do not assign CC-BY or another licence without provider confirmation.
-- Bibliographic identity and citation numbering have been checked, but the selected journal's reference formatting cannot be finalized until a target journal is chosen.
+- Bibliographic identity and citation numbering have been checked for the reference-corrected manuscript lineage. A fresh full-text citation/bibliography comparison against the V8 file itself has not been recorded in this audit.
+- Journal-specific reference formatting remains the author's responsibility, as requested.
 
 ## Sources
+
 - NIST: https://doi.org/10.6028/NIST.AI.100-1
 - Wiley: https://doi.org/10.1002/ett.4150
 - Springer: https://doi.org/10.1186/s13677-024-00712-x
