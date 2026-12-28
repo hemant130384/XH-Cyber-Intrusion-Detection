@@ -8,6 +8,10 @@ Research companion repository for **“An Intelligent Machine Learning-Based Fra
 
 Department of Computer Applications, Post Graduate Government College, Sector-46, Chandigarh, India.
 
+## Manuscript version status (28 December 2026)
+
+The two manuscript files currently committed at the repository root are the earlier stored versions, not the subsequently prepared V9 files. The V9 DOCX and PDF have been verified in the working files but have **not yet replaced** the GitHub copies. Do not treat the repository manuscript files as V9 until a commit replacing both files is visible in the repository history.
+
 ## Repository contents
 
 The paths below describe files actually present in this repository; they are not placeholders for folders held only in a separate working archive.
