@@ -1,35 +1,29 @@
-# CORAL source and report reconciliation — 28 December 2026
+# CORAL source and results reconciliation — 28 December 2026
 
-## Existing repository files located
-- `reproduce_transfer_coral.py`: an independent reconstruction script, explicitly not the unavailable original CORAL experiment script.
-- `Audit_Reports/CIC_UNSW_Transfer_CORAL_Independent_Reconstruction_Report.docx`
-- `Audit_Reports/CIC_UNSW_Transfer_CORAL_Independent_Reconstruction_Report.pdf`
-- `SHA256SUMS.txt`: records the report hashes. The report binaries were retrieved from the Library copy for this audit; the GitHub contents API returned 404 for the report paths despite the checksum manifest listing them.
+## Implementations and their status
 
-## Important distinction: three scripts/implementations
-1. `cross_dataset_transfer.py` (older recovered transfer script): not a valid reproduction of the report protocol. It uses a 48-field UNSW positional schema even though the supplied CSV rows contain 49 fields, shifting the columns. It also samples 2% within each UNSW chunk and then another 2% by label group, rather than the report's direct 0.5% uniform chunk sample. Do not use its old outputs as verified evidence.
-2. `reproduce_transfer_coral.py` (current GitHub script): independent reconstruction, uses the corrected 49-field UNSW schema, 0.5% per 100,000-row chunk, seed 2031, CIC-only 80/20 split, CIC-train-only imputation/scaling, 100-tree RF/ET, source-validation thresholds, and CORAL. It is explicitly not the unavailable original script.
-3. Fresh interactive reconstruction performed 28 December 2026: used the same documented sampling, feature map and broad training protocol, but its implementation details are not byte-for-byte identical to the repository script. In particular, the fresh script used covariance regularization 1e-6 and SciPy `fractional_matrix_power`; the GitHub script uses 1e-5 and a symmetric eigendecomposition helper. Threshold selection was also implemented via unique validation probabilities in the fresh run, versus ROC-curve thresholds in the repository script.
+1. `cross_dataset_transfer.py` is an older recovered script with a 48-field UNSW positional schema despite the supplied CSV rows containing 49 fields. Its sampling procedure also differs from the documented 0.5% uniform chunk sample. Do not treat its outputs as verified evidence.
+2. `reproduce_transfer_coral.py` is the current independent reconstruction script. It uses the corrected 49-field UNSW schema, 0.5% per 100,000-row chunk, seed 2031, CIC-only 80/20 split, CIC-train-only imputation/scaling, 100-tree RF/ET, source-validation thresholds and CORAL. It is not the unavailable original historical CORAL script.
+3. A separate interactive reconstruction on 28 December used the same broad sampling and feature protocol but differed in implementation details (including covariance regularization and threshold search). Do not describe the implementations as byte-for-byte identical.
 
-## Results comparison
-The report's reconstructed values and fresh run agree to the displayed precision, with small rounding-level differences in some values:
-| Model | Treatment | Report accuracy | Report balanced accuracy | Report macro-F1 | Attack recall |
+## Exact GitHub script execution — later verification
+
+The then-current GitHub `reproduce_transfer_coral.py` was subsequently executed in a fresh Python subprocess against the five verified dataset inputs. It exited with code 0 and generated the expected metrics, threshold-sensitivity, feature-shift, confusion-matrix, classification-report, prediction and metadata outputs. All five input SHA-256 hashes matched the recorded values.
+
+See `EXACT_GITHUB_CORAL_EXECUTION_VERIFICATION.md` for exact metrics and environment. This later successful execution supersedes the earlier note below that a standalone run remained advisable because the run had timed out. It verifies execution of the current independent reconstruction script, not recovery of the original historical CORAL implementation.
+
+## Results and interpretation
+
+The exact repository-script results are:
+| Model | Treatment | Accuracy | Balanced accuracy | Macro-F1 | Attack recall |
 |---|---|---:|---:|---:|---:|
-| Random Forest | Source only | 88.11% | 57.71% | 60.08% | 16.83% |
-| Random Forest | CORAL | 78.12% | 52.03% | 51.99% | 16.95% |
-| Extra Trees | Source only | 87.18% | 50.00% | 46.58% | 0.00% |
-| Extra Trees | CORAL | 85.85% | 49.32% | 46.36% | 0.18% |
+| Random Forest | Source only | 88.1102% | 57.7108% | 60.0794% | 16.8305% |
+| Random Forest | CORAL | 78.1181% | 52.0325% | 51.9896% | 16.9533% |
+| Extra Trees | Source only | 87.1811% | 50.0000% | 46.5758% | 0.0000% |
+| Extra Trees | CORAL | 85.8504% | 49.3154% | 46.3587% | 0.1843% |
 
-The older reported Random Forest figures quoted in the report were source-only 0.8813 / 0.5558 / 0.5695 and CORAL 0.7722 / 0.5167 / 0.5157 for accuracy / balanced accuracy / macro-F1. These differ from the corrected-schema reconstruction and must not be silently overwritten or described as the same run.
+CORAL did not improve the tested transfer performance. Accuracy alone is misleading under class imbalance; balanced accuracy, macro-F1 and attack recall show weak attack detection. The exact repository-script run is a single-seed, single-source-split binary transfer diagnostic using six approximate feature correspondences. The separately supplied five-seed transfer/CORAL package is a distinct independent reconstruction; do not pool it with this exact-script run.
 
-## Scientific interpretation
-- CORAL did not improve the tested transfer results.
-- High target accuracy is misleading under class imbalance; balanced accuracy, macro-F1 and attack recall show weak attack detection.
-- The experiment is binary only, uses six approximate cross-dataset feature mappings, and has one seed/source split.
-- The reported reconstruction is a diagnostic negative-transfer result, not evidence of robust cross-network generalization or production readiness.
+## Reproducibility boundary
 
-## Reproducibility notes
-The report confirms 14,155 CIC rows and 12,700 UNSW rows (11,072 benign and 1,628 attack). It records the authentic input hashes and corrected 49-field schema. The report's standalone script passed syntax compilation, but its separate end-to-end invocation was interrupted by the execution time limit; the reported numbers were generated by running the same steps interactively. A clean standalone run of the exact repository script remains advisable before submission.
-
-## Action
-Retain the report and `reproduce_transfer_coral.py` as the current independent reconstruction evidence. Archive the older 48-column/double-sampled `cross_dataset_transfer.py` and its outputs as superseded, clearly labelled material if they remain in the repository. Do not replace the historical earlier metrics without explaining the schema and sampling defects.
+The input identities and successful execution of the current reconstruction script have been checked. This does not recover the original historical CORAL implementation, establish robust cross-network generalisation, or demonstrate production readiness. Keep the older 48-column/double-sampled script and its outputs clearly labelled as superseded if retained.
