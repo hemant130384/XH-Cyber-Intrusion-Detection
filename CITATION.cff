@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this research package, please cite the associated manuscript and benchmark datasets."
+title: "XH-Cyber: An Intelligent Machine Learning-Based Framework for Cyber Threat Detection in Digital Business Ecosystems"
+authors:
+  - family-names: Kumar
+    given-names: Hemant
+  - family-names: Aggarwal
+    given-names: Shefali
+type: software
+version: 1.0.0
+date-released: 2026-12-27

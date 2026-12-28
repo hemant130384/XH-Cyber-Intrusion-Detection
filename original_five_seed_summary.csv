@@ -1,0 +1,4 @@
+model,accuracy_mean,accuracy_sample_sd,balanced_accuracy_mean,balanced_accuracy_sample_sd,macro_f1_mean,macro_f1_sample_sd
+RandomForest,0.99678,0.000729,0.88174,0.039449,0.89742,0.025981
+ExtraTrees,0.99598,0.000729,0.8448,0.044104,0.85742,0.034371
+ValidationWeightedSoftVoting,0.99636,0.00059,0.85834,0.052953,0.87122,0.042583

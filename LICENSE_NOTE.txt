@@ -1,0 +1,1 @@
+The repository now includes an MIT License for original project code and documentation owned by the named copyright holders. Third-party datasets, third-party materials, and items subject to separate notices or terms are not relicensed and remain subject to their respective rights and licence conditions. See LICENSE.
