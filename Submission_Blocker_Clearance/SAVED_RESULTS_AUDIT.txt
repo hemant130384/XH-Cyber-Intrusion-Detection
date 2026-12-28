@@ -1,0 +1,8 @@
+PASS | 15 seed/model result rows | rows=15
+PASS | five seeds × three models | seeds 2026, 2027, 2028, 2029, 2030; three models per seed
+PASS | expected metric output columns | fit_seconds and weights fields present
+PASS | 15 confusion matrices and class supports | all matrix totals and per-class support totals match the held-out test rows
+PASS | summary recalculated from per-seed rows | 12 model-metric summaries recalculated
+RESULT: 5/5 checks passed
+
+Scope: these are integrity checks on saved result files. They do not establish a new model-training run, recovery of the unavailable original executable configuration, or clean-room end-to-end reproducibility.
